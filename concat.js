@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import fs from 'fs/promises';
 import * as tf from '@tensorflow/tfjs-node'; // tfjs-node requires util.isNullOrUndefined(), which is available in node v22 but removed in node v24.
-const year = '2025';
+const year = '2026';
 const rows = (await fs.readFile('movies.tsv')).toString().split('\n').filter(line => line.startsWith(year)).reverse().map(line => line.split('	'));
-console.log(rows.length);
+console.log(`Found ${rows.length} watched movies in ${year}`);
 const width = 1080;
 const outputTensors = [];
 for (let k = 0; k < rows.length; ++k) {
